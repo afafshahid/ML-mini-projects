@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HealthBuddy — AI Health Information Assistant</title>
+    <meta name="description" content="Ask general health questions and get friendly, clear answers powered by AI. HealthBuddy provides educational health information with built-in safety filters.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💚</text></svg>">
+</head>
+<body>
+    <!-- Background Orbs -->
+    <div class="bg-orb bg-orb-1"></div>
+    <div class="bg-orb bg-orb-2"></div>
+    <div class="bg-orb bg-orb-3"></div>
+
+    <!-- App Container -->
+    <div class="app-container">
+
+        <!-- ===== Sidebar ===== -->
+        <aside class="sidebar">
+            <div class="sidebar-brand">
+                <div class="sidebar-logo">💚</div>
+                <span class="sidebar-title">HealthBuddy</span>
+            </div>
+
+            <nav>
+                <p class="sidebar-section-title">Active Chat</p>
+                <div class="sidebar-active-chat">
+                    <div class="active-dot"></div>
+                    General Health Query
+                </div>
+            </nav>
+
+            <div class="sidebar-footer">
+                <div class="safety-badge">
+                    <div class="safety-badge-header">
+                        <span class="shield-icon">🛡️</span>
+                        <span class="safety-badge-title">Safety Shield Active</span>
+                    </div>
+                    <p class="safety-badge-text">Response filters applied to prioritize clinical safety.</p>
+                </div>
+            </div>
+        </aside>
+
+        <!-- ===== Chat Main ===== -->
+        <main class="chat-main">
+
+            <!-- Header -->
+            <header class="chat-header">
+                <div>
+                    <h1 class="chat-header-title">Medical Assistant</h1>
+                    <p class="chat-header-sub">Powered by AI · Secure Interface</p>
+                </div>
+                <div class="header-actions">
+                    <button class="btn-header" id="clear-btn" title="Refresh Chat" aria-label="Clear conversation">🔄</button>
+                </div>
+            </header>
+
+            <!-- Disclaimer Banner -->
+            <div class="disclaimer-banner" id="disclaimer-banner">
+                <span class="disclaimer-icon">ℹ️</span>
+                <p class="disclaimer-text">
+                    HealthBuddy provides educational info only. <strong>In case of emergency, call 911/emergency services immediately.</strong>
+                </p>
+                <button class="disclaimer-close" id="dismiss-disclaimer" aria-label="Dismiss disclaimer">✕</button>
+            </div>
+
+            <!-- Chat Messages -->
+            <div class="chat-area" id="chat-area">
+                <!-- Welcome Screen -->
+                <div class="welcome-screen" id="welcome-screen">
+                    <div class="welcome-icon">🩺</div>
+                    <h2 class="welcome-title">Hello! I'm <span>HealthBuddy</span></h2>
+                    <p class="welcome-desc">
+                        I can help you with general health questions — from understanding symptoms 
+                        to wellness tips. Ask me anything below, or try an example:
+                    </p>
+                    <div class="example-chips" id="example-chips">
+                        <!-- Loaded dynamically via JS -->
+                    </div>
+                </div>
+
+                <!-- Typing Indicator -->
+                <div class="typing-indicator" id="typing-indicator">
+                    <div class="typing-dots-container">
+                        <div class="typing-dot"></div>
+                        <div class="typing-dot"></div>
+                        <div class="typing-dot"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Input Bar -->
+            <div class="input-area">
+                <div class="input-wrapper">
+                    <textarea
+                        id="message-input"
+                        placeholder="Ask about symptoms, wellness, or general health..."
+                        rows="1"
+                        aria-label="Type your health question"
+                    ></textarea>
+                    <button class="btn-send" id="send-btn" title="Send message" aria-label="Send message">
+                        ➤
+                    </button>
+                </div>
+                <p class="input-footer-text">
+                    Secured via end-to-end encrypted protocol
+                </p>
+            </div>
+        </main>
+    </div>
+
+    <!-- Emergency FAB -->
+    <button class="emergency-fab" id="emergency-fab" aria-label="Emergency Help">
+        ⚠️
+        <span class="emergency-tooltip">Emergency Help</span>
+    </button>
+
+    <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>
