@@ -112,4 +112,5 @@ if __name__ == "__main__":
     print(f"\n  Open http://127.0.0.1:5000 in your browser")
     print("=" * 60 + "\n")
     
-    app.run(debug=True, host="127.0.0.1", port=5000)
+    debug_mode = os.getenv("FLASK_DEBUG", "").lower() in {"1", "true", "yes", "on"}
+    app.run(debug=debug_mode, host="127.0.0.1", port=5000)

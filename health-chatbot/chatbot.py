@@ -176,8 +176,8 @@ def query_openai(messages: list[dict]) -> str:
             top_p=0.9,
         )
         return response.choices[0].message.content.strip()
-    except Exception as e:
-        return f"⚠️ Error communicating with OpenAI: {str(e)}"
+    except Exception:
+        return "⚠️ Unable to reach OpenAI right now. Please try again shortly."
 
 
 # ---------------------------------------------------------------------------
@@ -214,7 +214,7 @@ def query_huggingface(messages: list[dict]) -> str:
         elif "503" in error_str or "loading" in error_str.lower():
             return "⚠️ The model is currently loading. Please try again in about 30 seconds."
         else:
-            return f"⚠️ Hugging Face error: {error_str}"
+            return "⚠️ Unable to reach Hugging Face right now. Please try again shortly."
 
 
 # ---------------------------------------------------------------------------
